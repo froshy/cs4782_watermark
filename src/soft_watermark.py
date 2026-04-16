@@ -41,7 +41,7 @@ class SoftWatermarkLogitsProcessor(LogitsProcessor):
         for b in range(batch_size):
             prev_token_id = input_ids[b, -1].item()
             green_ids, _ = self._get_green_list_ids(prev_token_id)
-            green_ids.to(scores.device)
+            green_ids = green_ids.to(scores.device)
             scores[b, green_ids] += self.delta
 
         return scores
