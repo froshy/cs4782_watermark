@@ -13,8 +13,8 @@ def calculate_perplexity(oracle, input, model_output, device):
 
     return ppl: the perplexity of the output according to the oracle
     """
-    model_output.detach().cpu()
-    input.detach().cpu()
+    model_output = model_output.detach().cpu()
+    input = input.detach().cpu()
 
     prompt_len = input.shape[0]
 

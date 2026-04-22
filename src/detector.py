@@ -30,7 +30,7 @@ def detector(input_tok_ids, out_tok_ids, gamma, vocab_size):
         g.manual_seed(prev_tok)
         perm = torch.randperm(vocab_size, generator=g)
         green_ids = perm[:green_size]
-        green_ids = green_ids.to(curr_tok.device)
+        # green_ids = green_ids.to(curr_tok.device)
         if (green_ids == curr_tok).any():
             s_g += 1
 
