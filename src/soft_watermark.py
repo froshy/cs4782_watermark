@@ -19,6 +19,8 @@ class SoftWatermarkLogitsProcessor(LogitsProcessor):
         """
         Define the green list using torch's generator.
         prev_token_id: the token id of the last token
+
+        Return green_ids, red_ids
         """
         g = torch.Generator(device="cpu")
         g.manual_seed(int(prev_token_id))

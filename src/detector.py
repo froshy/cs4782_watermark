@@ -1,3 +1,5 @@
+import math
+
 import torch
 
 
@@ -19,7 +21,7 @@ def detector(input_tok_ids, out_tok_ids, gamma, vocab_size):
         perm = torch.randperm(vocab_size, generator=g)
         green_ids = perm[:green_size]
         green_ids = green_ids.to(curr_tok.device)
-        if curr_tok in green_ids:
+        if (green_ids == curr_tok).any():
             s_g += 1
 
-    return (s_g - gamma * T) / torch.sqrt(torch.scalar_tensor(T * gamma * (1 - gamma)))
+    return (s_g - gamma * T) / math.sqrt(torch.scalar_tensor(T * gamma * (1 - gamma)))
