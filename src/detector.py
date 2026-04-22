@@ -10,15 +10,14 @@ def detector(input_tok_ids, out_tok_ids, gamma, vocab_size):
     green_size = int(vocab_size * gamma)
 
     T = out_len - input_len
-    g = torch.Generator(device="cpu")
+    g = torch.Generator(device=out_tok_ids.device)
     s_g = 0
     for t in range(input_len, out_len):
         prev_tok = out_tok_ids[t - 1]
         curr_tok = out_tok_ids[t]
         g.manual_seed(prev_tok.item())
-        perm = torch.randperm(vocab_size, generator=g)
+        perm = torch.randperm(vocab_size, generator=g, device=out_tok_ids.device)
         green_ids = perm[:green_size]
-        green_ids = green_ids.to(curr_tok.device)
         if curr_tok in green_ids:
             s_g += 1
 
