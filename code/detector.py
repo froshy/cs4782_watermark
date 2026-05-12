@@ -1,11 +1,12 @@
 import math
-
 import torch
 
 
 def detector(input_tok_ids, out_tok_ids, gamma, vocab_size):
     """
-    return z statistic to determine if sequence of texts was generated using watermark
+    Detector that returns z-statistic to determine if sequence of texts
+    was generated using watermark. Counts how many times the output tokens are
+    in the green list and compares it to the expected number of green tokens.
     """
     if hasattr(input_tok_ids, "input_ids"):
         input_tok_ids = input_tok_ids.input_ids

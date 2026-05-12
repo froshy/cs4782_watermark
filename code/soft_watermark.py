@@ -3,6 +3,10 @@ from transformers import LogitsProcessor
 
 
 class SoftWatermarkLogitsProcessor(LogitsProcessor):
+    """
+    LogitsProcessor that adds a delta to the green list tokens at each step.
+    """
+
     def __init__(self, vocab_size, gamma, delta):
         """
         vocab_size: model.config.vocab_size
@@ -18,6 +22,7 @@ class SoftWatermarkLogitsProcessor(LogitsProcessor):
     def _get_green_list_ids(self, prev_token_id):
         """
         Define the green list using torch's generator.
+
         prev_token_id: the token id of the last token
 
         Return green_ids, red_ids
