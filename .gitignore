@@ -1,6 +1,7 @@
-data/*
+data/*/
 __pycache__/*
 .ipynb_checkpoints/
 *.pyc
 .codex
 .DS_Store
+results/roc_results/
