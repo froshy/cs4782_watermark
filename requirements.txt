@@ -1,0 +1,14 @@
+# Core ML stack
+torch
+transformers
+datasets
+huggingface_hub
+
+# Analysis and plotting
+numpy
+pandas
+matplotlib
+scikit-learn
+
+# Notebook support
+jupyter
